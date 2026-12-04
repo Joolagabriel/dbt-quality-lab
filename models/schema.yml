@@ -1,0 +1,22 @@
+version: 2
+models:
+  - name: stg_orders
+    description: "One row per raw order line, with types applied."
+    columns:
+      - name: order_id
+        description: "Order identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Customer identifier."
+        data_tests:
+          - not_null
+      - name: status
+        description: "Order status."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['completed', 'shipped', 'cancelled', 'returned']
+  - name: orders_by_status
+    description: "Order counts and totals per status."

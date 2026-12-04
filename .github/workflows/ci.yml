@@ -1,0 +1,22 @@
+# GitHub Actions workflow for the guided lab.
+# Action versions were copied from GitHub Docs, "Building and testing Python",
+# opened 3 December 2026 (actions/checkout@v6, actions/setup-python@v5).
+# Re-check those versions before you rely on a live run.
+# The workflow itself was not run on GitHub from this box (nothing was pushed).
+# The dbt step was run locally on 3 December 2026.
+name: dbt-ci
+'on':
+  - push
+  - pull_request
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+      - name: Run dbt build
+        run: dbt build --profiles-dir .

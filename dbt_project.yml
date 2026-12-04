@@ -1,0 +1,11 @@
+name: orders_lab
+version: '1.0.0'
+profile: orders_lab
+model-paths: ["models"]
+test-paths: ["tests"]
+models:
+  orders_lab:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
